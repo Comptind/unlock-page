@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Follow to Unlock — TikTok Pro Method</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --card-bg: #111111;
+      --border: #2a2415;
+      --gold: #e5b84b;
+      --gold-light: #f5d77f;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --danger: #ff6b6b;
+      --success: #4ade80;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .header {
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .header h1 span {
+      color: var(--gold);
+    }
+
+    .header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    /* 3-Step Progress Bar */
+    .progress-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .progress-segment {
+      height: 4px;
+      background: #262626;
+      border-radius: 99px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-segment.active::after,
+    .progress-segment.done::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 99px;
+    }
+
+    .step-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .input-box {
+      width: 100%;
+      background: #0a0a0a;
+      border: 1px solid #3a3220;
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .input-box:focus {
+      border-color: var(--gold);
+    }
+
+    .input-box::placeholder {
+      color: #6b6b6b;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      color: #111;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #1c1c1c;
+      color: var(--text);
+      border: 1px solid #333;
+      margin-bottom: 10px;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      background: #252525;
+    }
+
+    .error {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .status-note {
+      color: var(--success);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    /* Unlocked Guide Styling */
+    .guide-banner {
+      background: #1a160c;
+      border: 1px solid #3a3016;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .guide-step {
+      background: #0a0a0a;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .guide-step h3 {
+      font-size: 0.95rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .guide-step ul {
+      padding-left: 18px;
+      color: #d4d4d4;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .guide-step li {
+      margin-bottom: 4px;
+    }
+
+    .inline-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      color: #111;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+
+    .disclaimer {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #141414;
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .good-luck {
+      text-align: center;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-top: 14px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>How to unlock<br /><span id="hero-title">TikTok Pro method</span></h1>
+      <p>
+        Paste any <strong id="handle-display">@yourusername</strong> post link and follow on X to unlock the full step-by-step iPhone guide.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="progress-bar">
+        <div class="progress-segment active" id="seg-1"></div>
+        <div class="progress-segment" id="seg-2"></div>
+        <div class="progress-segment" id="seg-3"></div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="step-panel active" id="step-1">
+        <div class="step-label">Step 1 of 3</div>
+        <div class="step-title">Drop a post link</div>
+        <div class="step-desc">
+          Paste a link to any post from <span id="handle-step1">@yourusername</span> on X.
+        </div>
+
+        <input
+          type="url"
+          id="post-url"
+          class="input-box"
+          placeholder="https://x.com/yourusername/status/..."
+          autocomplete="off"
+        />
+        <div class="error" id="url-error"></div>
+        <button class="btn" id="btn-step1">Continue</button>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-panel" id="step-2">
+        <div class="step-label">Step 2 of 3</div>
+        <div class="step-title">Follow on X</div>
+        <div class="step-desc">
+          Open our profile, hit <strong>Follow</strong>, then come back here to unlock the full guide.
+        </div>
+
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+          id="follow-link"
+        >
+          Open X Profile &amp; Follow
+        </a>
+        <div class="status-note" id="timer-status"></div>
+        <button class="btn" id="btn-step2" disabled>Unlock Guide</button>
+      </div>
+
+      <!-- STEP 3: UNLOCKED GUIDE -->
+      <div class="step-panel" id="step-3">
+        <div class="step-label">Step 3 of 3 — Unlocked</div>
+        <div class="step-title">Method 1: iPhone Guide</div>
+
+        <div class="guide-banner">
+          Getting restricted or number issues on iPhone?<br />
+          New way to open TikTok Pro and avoid restrictions &amp; number issues (iPhone Method).
+        </div>
+
+        <div class="guide-step">
+          <h3>STEP 1: Change Your Region</h3>
+          <ul>
+            <li>Change your Apple ID/iCloud region to the USA.</li>
+            <li>Change your iPhone region to the USA as well.</li>
+          </ul>
+        </div>
+
+        <div class="guide-step">
+          <h3>STEP 2: Set Up Your VPN</h3>
+          <ul>
+            <li>Download Super VPN Unlimited Proxy or any strong VPN you already use.</li>
+          </ul>
+        </div>
+
+        <div class="guide-step">
+          <h3>STEP 3: Change Your Time Zone</h3>
+          <ul>
+            <li>Change your phone's time zone to the USA. You can choose any state, such as New York, Washington, or whichever US state you prefer.</li>
+          </ul>
+        </div>
+
+        <div class="guide-step">
+          <h3>STEP 4: Download Normal TikTok</h3>
+          <ul>
+            <li>Download the regular TikTok app.</li>
+            <li>If you already have TikTok installed, delete it and download it again.</li>
+          </ul>
+        </div>
+
+        <div class="guide-step">
+          <h3>STEP 5: Create a New Account</h3>
+          <ul>
+            <li>Turn on your VPN and open the regular TikTok app.</li>
+            <li>Select <strong>Continue with Google</strong>.</li>
+            <li>Use a new Gmail account. Don't use an old Gmail that has previously been used on TikTok.</li>
+            <li>Create your account and complete the registration.</li>
+            <li>Select your date of birth and finish the remaining setup.</li>
+          </ul>
+        </div>
+
+        <div class="guide-step">
+          <h3>STEP 6: Download TikTok Pro</h3>
+          <ul>
+            <li>Once you've successfully created your account on normal TikTok, close the app.</li>
+            <li>Now, use this TikTok Pro download link to download TikTok Pro:</li>
+          </ul>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="inline-link tiktok-link">
+            Download TikTok Pro
+          </a>
+        </div>
+
+        <div class="guide-step">
+          <h3>STEP 7: Sign In to TikTok Pro</h3>
+          <ul>
+            <li>Open TikTok Pro and select <strong>Continue with Google</strong>.</li>
+            <li>Make sure you use the same Gmail account you used to create your regular TikTok account.</li>
+            <li>Since the account is already created, you should be able to sign in without going through the entire registration process again.</li>
+          </ul>
+        </div>
+
+        <div class="guide-step">
+          <h3>STEP 8: Complete the Activity</h3>
+          <ul>
+            <li>Once you're inside your account, return to the download link and click it again.</li>
+            <li>Follow the prompt and Spin — and that's it!</li>
+          </ul>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="inline-link tiktok-link">
+            Open Link Again &amp; Spin
+          </a>
+        </div>
+
+        <div class="disclaimer">
+          <strong>That's another method you can try.</strong><br /><br />
+          <strong>IMPORTANT:</strong> I don't know if this method will work for everyone, as TikTok restrictions keep changing. It has worked for some people, so you can give it a try.
+        </div>
+
+        <div class="good-luck">GOOD LUCK!</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================
+    // CONFIGURATION — EDIT THESE VALUES
+    // =========================================
+    const CONFIG = {
+      handle: "BeenTweakinn", // Your X handle without the @ symbol
+      heroTitle: "TikTok Pro method", // Gold headline text
+      waitSeconds: 5, // Seconds to wait after clicking Follow
+      tiktokProUrl: "https://pro.tiktok.com/t/ZT9m811Jg6Q4" // Paste your FULL TikTok Pro link here
+    };
+
+    // Populate UI with config values
+    const handleLower = CONFIG.handle.toLowerCase();
+    document.getElementById("hero-title").textContent = CONFIG.heroTitle;
+    document.getElementById("handle-display").textContent = `@${CONFIG.handle}`;
+    document.getElementById("handle-step1").textContent = `@${CONFIG.handle}`;
+    document.getElementById("post-url").placeholder = `https://x.com/${CONFIG.handle}/status/...`;
+    document.getElementById("follow-link").href = `https://x.com/${CONFIG.handle}`;
+
+    document.querySelectorAll(".tiktok-link").forEach((link) => {
+      link.href = CONFIG.tiktokProUrl;
+    });
+
+    function goToStep(stepNumber) {
+      document.querySelectorAll(".step-panel").forEach((el) => el.classList.remove("active"));
+      document.getElementById(`step-${stepNumber}`).classList.add("active");
+
+      for (let i = 1; i <= 3; i++) {
+        const seg = document.getElementById(`seg-${i}`);
+        seg.classList.remove("active", "done");
+        if (i < stepNumber) seg.classList.add("done");
+        if (i === stepNumber) seg.classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // STEP 1: Soft-gate URL validation
+    const urlInput = document.getElementById("post-url");
+    const urlError = document.getElementById("url-error");
+    document.getElementById("btn-step1").addEventListener("click", () => {
+      const value = urlInput.value.trim();
+      const pattern = new RegExp(`^https?:\\/\\/(www\\.)?(x|twitter)\\.com\\/${handleLower}\\/status\\/\\d+`, "i");
+
+      if (!pattern.test(value)) {
+        urlError.textContent = `Please paste a valid post URL from @${CONFIG.handle} (e.g., https://x.com/${CONFIG.handle}/status/123456...).`;
+        urlError.style.display = "block";
+        return;
+      }
+
+      urlError.style.display = "none";
+      goToStep(2);
+    });
+
+    // STEP 2: Countdown timer after clicking Follow
+    let timerStarted = false;
+    const followLink = document.getElementById("follow-link");
+    const timerStatus = document.getElementById("timer-status");
+    const btnStep2 = document.getElementById("btn-step2");
+
+    followLink.addEventListener("click", () => {
+      if (timerStarted) return;
+      timerStarted = true;
+
+      let remaining = CONFIG.waitSeconds;
+      timerStatus.style.display = "block";
+      timerStatus.textContent = `Verifying follow... (${remaining}s)`;
+
+      const interval = setInterval(() => {
+        remaining--;
+        if (remaining > 0) {
+          timerStatus.textContent = `Verifying follow... (${remaining}s)`;
+        } else {
+          clearInterval(interval);
+          timerStatus.textContent = "Ready to unlock!";
+          btnStep2.disabled = false;
+        }
+      }, 1000);
+    });
+
+    btnStep2.addEventListener("click", () => {
+      goToStep(3);
+    });
+  </script>
+</body>
+</html>
